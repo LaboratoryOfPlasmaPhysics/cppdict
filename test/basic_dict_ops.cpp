@@ -6,6 +6,9 @@
 #include "dict.hpp"
 
 #include <cstdint>
+#include <string>
+#include <utility>
+#include <vector>
 using Dict = cppdict::Dict<int, double, std::string>;
 
 TEST_CASE("Can (deep)copy nodes with operator=", "[simple cppdict::Dict<int, double, std::string>]")
@@ -114,6 +117,19 @@ TEST_CASE("Dict const accessor", "[simple cppdict::Dict<int>]")
 }
 
 
+
+TEST_CASE("add takes lvalues and const values", "[simple cppdict::Dict<int, double, std::string>]")
+{
+    Dict dict;
+    std::string const name{"some data"};
+    int value = 1;
+    cppdict::add("a/name", name, dict);
+    cppdict::add("a/value", value, dict);
+    cppdict::add(std::vector<std::string>{"a", "pi"}, std::as_const(value), dict);
+    REQUIRE(dict["a"]["name"].to<std::string>() == name);
+    REQUIRE(dict["a"]["value"].to<int>() == 1);
+    REQUIRE(dict["a"]["pi"].to<int>() == 1);
+}
 
 TEST_CASE("Can get_value key by delimiter  if exists", "or default if missing")
 {
