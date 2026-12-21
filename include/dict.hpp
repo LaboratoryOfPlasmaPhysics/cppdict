@@ -363,7 +363,7 @@ std::optional<Dict<Types...>> get(std::vector<std::string> const& keys, size_t i
 
 
 template<typename T, template<typename... Types> class Dict, typename... Types>
-    requires detail::any_of<T, Types...>
+    requires detail::any_of<std::remove_cvref_t<T>, Types...>
 void add(std::vector<std::string> const& keys, T&& value, Dict<Types...>& dict)
 {
     auto&& node = get(keys, 0ul, dict);
@@ -371,7 +371,7 @@ void add(std::vector<std::string> const& keys, T&& value, Dict<Types...>& dict)
 }
 
 template<typename T, template<typename... Types> class Dict, typename... Types>
-    requires detail::any_of<T, Types...>
+    requires detail::any_of<std::remove_cvref_t<T>, Types...>
 void add(std::string const& path, T&& value, Dict<Types...>& dict)
 {
     add(detail::split_string(path), std::forward<T>(value), dict);
