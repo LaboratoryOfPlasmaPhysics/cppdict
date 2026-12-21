@@ -38,7 +38,8 @@ jobs:
     - name: update Meson
       run: python3 -m pip install meson -U
     - name: Configure with Meson
-      run: CXX=g++ meson setup -Db_coverage=true . build
+      # Catch2's own tests off: lcov refuses their coverage data (inconsistent end lines)
+      run: CXX=g++ meson setup -Db_coverage=true -Dcatch2:tests=false . build
     - name: Build (meson)
       run: ninja -C build
     - name: Run tests (meson)
