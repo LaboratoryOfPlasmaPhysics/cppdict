@@ -127,6 +127,8 @@ TEST_CASE("add takes lvalues and const values", "[simple cppdict::Dict<int, doub
     cppdict::add("a/value", value, dict);
     cppdict::add(std::vector<std::string>{"a", "pi"}, std::as_const(value), dict);
     REQUIRE(dict["a"]["name"].to<std::string>() == name);
+    std::string const name1 = dict["a"]["name"];
+    REQUIRE(name1 == name);
     REQUIRE(dict["a"]["value"].to<int>() == 1);
     REQUIRE(dict["a"]["pi"].to<int>() == 1);
 }
